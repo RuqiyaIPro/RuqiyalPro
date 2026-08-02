@@ -1,0 +1,270 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Customer App</title>
+  <style>
+    body {
+      margin: 0;
+      font-family: sans-serif;
+      background: #f9f9f9;
+    }
+
+    .app {
+      display: flex;
+      height: 100vh;
+    }
+
+    /* Sidebar */
+    .sidebar {
+      width: 220px;
+      background: #222;
+      color: white;
+      display: flex;
+      flex-direction: column;
+      padding: 1rem;
+    }
+    .sidebar button {
+      background: none;
+      border: none;
+      color: white;
+      text-align: left;
+      padding: 0.5rem 0;
+      cursor: pointer;
+      font-size: 1rem;
+    }
+    .sidebar button.active {
+      color: #4fc3f7;
+    }
+
+    /* Main area */
+    .main {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+    }
+
+    /* Header */
+    .header {
+      display: none;
+      background: #222;
+      color: white;
+      padding: 1rem;
+    }
+    .header button {
+      background: none;
+      border: none;
+      color: white;
+      margin-right: 1rem;
+      cursor: pointer;
+    }
+
+    /* Page content */
+    .content {
+      flex: 1;
+      overflow: auto;
+      padding: 1rem;
+    }
+
+    /* Landing */
+    .landing {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+      flex-direction: column;
+      background: linear-gradient(120deg, #4fc3f7, #81d4fa);
+      color: white;
+      text-align: center;
+    }
+    .landing button {
+      background: white;
+      color: #0277bd;
+      padding: 0.75rem 1.5rem;
+      border: none;
+      border-radius: 4px;
+      cursor: pointer;
+      font-size: 1rem;
+      margin-top: 1rem;
+    }
+
+    /* Cart */
+    .cart-item {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      background: white;
+      padding: 0.5rem;
+      margin: 0.5rem 0;
+      border-radius: 4px;
+
+    }
+
+    @media (max-width: 768px) {
+      .sidebar {
+        display: none;
+      }
+      .header {
+        display: block;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Landing Page -->
+  <div id="landing" class="landing">
+    <h1>Welcome to Our Shop</h1>
+    <p>Your one-stop destination for great products!</p>
+    <button onclick="goToPage('home')">Get Started</button>
+  </div>
+
+  <!-- App Layout -->
+  <div id="app" class="app" style="display:none;">
+    <div class="sidebar">
+      <button onclick="goToPage('home')" id="btn-home">🏠 Home</button>
+      <button onclick="goToPage('shop')" id="btn-shop">🛍️ Shop</button>
+      <button onclick="goToPage('cart')" id="btn-cart">🛒 Cart (<span id="cart-count">0</span>)</button>
+      <button onclick="goToPage('about')" id="btn-about">ℹ️ About</button>
+      <button onclick="goToPage('team')" id="btn-team">👥 Team</button>
+      <button onclick="goToPage('contact')" id="btn-contact">📞 Contact</button>
+    </div>
+
+    <div class="main">
+      <div class="header">
+        <button onclick="goToPage('home')">Home</button>
+        <button onclick="goToPage('shop')">Shop</button>
+        <button onclick="goToPage('cart')">Cart (<span id="cart-count-mobile">0</span>)</button>
+      </div>
+      <div class="content" id="page-content">
+        <!-- Content dynamically injected -->
+      </div>
+    </div>
+  </div>
+
+   <script>
+    let currentPage = "landing";
+    let cartItems = [];
+
+    function goToPage(page) {
+      currentPage = page;
+      window.scrollTo({ top: 0, behavior: "smooth" });
+
+      document.getElementById("landing").style.display = (page === "landing") ? "flex" : "none";
+      document.getElementById("app").style.display = (page === "landing") ? "none" : "flex";
+
+      document.querySelectorAll(".sidebar button").forEach(btn => btn.classList.remove("active"));
+      const btn = document.getElementById(`btn-${page}`);
+      if (btn) btn.classList.add("active");
+
+      renderPage();
+    }
+
+    function renderPage() {
+      const container = document.getElementById("page-content");
+      container.innerHTML = "";
+
+      switch (currentPage) {
+        case "home":
+          container.innerHTML = `
+            <h2>Home</h2>
+            <p>Welcome to our online shop! Click below to browse products.</p>
+            <button onclick="goToPage('shop')">Go to Shop</button>
+          `;
+          break;
+        case "shop":
+          container.innerHTML = `
+            <h2>Shop</h2>
+            <div id="shop-products"></div>
+          `;
+          renderShopProducts();
+          break;
+        case "cart":
+          renderCart();
+          break;
+        case "about":
+          container.innerHTML = "<h2>About Us</h2><p>We’re passionate about delivering quality products.</p>";
+          break;
+        case "team":
+          container.innerHTML = "<h2>Our Team</h2><p>Meet the amazing people behind our success.</p>";
+          break;
+        case "contact":
+          container.innerHTML = "<h2>Contact Us</h2><p>Email us at support@example.com.</p>";
+          break;
+      }
+    }
+
+    function renderShopProducts() {
+      const products = [
+        { id: 1, name: "Product A", price: 20 },
+        { id: 2, name: "Product B", price: 35 },
+        { id: 3, name: "Product C", price: 15 },
+      ];
+      const container = document.getElementById("shop-products");
+      container.innerHTML = products.map(p => `
+        <div class="cart-item">
+          <span>${p.name} - $${p.price}</span>
+          <button onclick='addToCart(${JSON.stringify(p)})'>Add to Cart</button>
+        </div>
+      `).join("");
+    }
+
+    function addToCart(product) {
+      const existing = cartItems.find(i => i.id === product.id);
+      if (existing) existing.quantity++;
+      else cartItems.push({ ...product, quantity: 1 });
+      updateCartCount();
+      alert(`${product.name} added to cart`);
+    }
+
+    function updateCartCount() {
+      const count = cartItems.reduce((t, i) => t + i.quantity, 0);
+      document.getElementById("cart-count").innerText = count;
+      document.getElementById("cart-count-mobile").innerText = count;
+    }
+
+    function renderCart() {
+      const container = document.getElementById("page-content");
+      if (cartItems.length === 0) {
+        container.innerHTML = "<h2>Your Cart is Empty</h2>";
+        return;
+      }
+      container.innerHTML = "<h2>Your Cart</h2>";
+      cartItems.forEach(item => {
+        const div = document.createElement("div");
+        div.className = "cart-item";
+        div.innerHTML = `
+          <span>${item.name} x ${item.quantity}</span>
+          <div>
+            <button onclick="changeQuantity(${item.id}, -1)">-</button>
+            <button onclick="changeQuantity(${item.id}, 1)">+</button>
+            <button onclick="removeFromCart(${item.id})">Remove</button>
+          </div>
+        `;
+        container.appendChild(div);
+      });
+    }
+
+    function changeQuantity(id, delta) {
+      const item = cartItems.find(i => i.id === id);
+      if (!item) return;
+      item.quantity += delta;
+      if (item.quantity <= 0) removeFromCart(id);
+      updateCartCount();
+      renderCart();
+    }
+
+    function removeFromCart(id) {
+      cartItems = cartItems.filter(i => i.id !== id);
+      updateCartCount();
+      renderCart();
+    }
+
+    // Start at landing
+    goToPage("landing");
+  </script>
+</body>
+</html>
+
+ 

@@ -1,0 +1,115 @@
+<html>
+  <style>
+    .root {
+      --font-size: 16px;
+      --background: #ffffff;
+      --foreground: #4a4a4a;
+      --card: #ffffff;
+      --card-foreground: #4a4a4a;
+      --primary: #e91e63;
+      --primary-foreground: #ffffff;
+      --secondary: #fce4ec;
+      --secondary-foreground: #c2185b;
+      --border: rgba(233, 30, 99, 0.2);
+      --radius: 0.625rem;
+      --ring: #e91e63;
+    }
+
+   
+    .dark {
+      --background: #880e4f;
+      --foreground: #ffffff;
+      --card: #ad1457;
+      --card-foreground: #ffffff;
+      --primary: #f8bbd9;
+      --primary-foreground: #880e4f;
+      --secondary: #c2185b;
+      --secondary-foreground: #ffffff;
+      --border: #c2185b;
+      --ring: #f8bbd9;
+    }
+
+   
+    html {
+      font-size: var(--font-size);
+    }
+
+    body {
+      margin: 0;
+      padding: 0;
+      background: var(--background);
+      color: var(--foreground);
+      font-family: system-ui, sans-serif;
+      transition: background 0.3s, color 0.3s;
+    }
+
+    .container {
+      max-width: 600px;
+      margin: 4rem auto;
+      padding: 2rem;
+      background: var(--card);
+      color: var(--card-foreground);
+      border-radius: var(--radius);
+      box-shadow: 0 2px 6px rgba(0,0,0,0.1);
+      border: 1px solid var(--border);
+      transition: all 0.3s;
+    }
+
+    h1, h2, p {
+      line-height: 1.5;
+    }
+
+    button {
+      font-size: 1rem;
+      font-weight: 500;
+      background: var(--primary);
+      color: var(--primary-foreground);
+      border: none;
+      border-radius: var(--radius);
+      padding: 0.5rem 1rem;
+      cursor: pointer;
+      transition: background 0.3s, color 0.3s;
+    }
+
+    button:hover {
+      opacity: 0.9;
+    }
+
+    .secondary {
+      background: var(--secondary);
+      color: var(--secondary-foreground);
+    }
+
+  
+    .highlight {
+      border: 2px solid var(--ring);
+      padding: 1rem;
+      border-radius: var(--radius);
+      margin-top: 1rem;
+    }
+
+<div class="container" >
+<h1 > Themed Page Example</h1 >
+<p > This is a simple demonstration of your CSS variable theme setup — now in pure HTML and CSS.</p >
+
+<div class="highlight" >
+<h2 > Theme Preview</h2 >
+<p > All colors, fonts, and borders are controlled by CSS variables.</p >
+</div >
+
+<div style="margin-top:1.5rem;" >
+<button onclick="toggleTheme()" > Toggle Dark/Light Mode</button >
+<button class="secondary" onclick="alert('Secondary Action!')" > Secondary</button >
+</div >
+</div >
+
+<script >
+// Basic theme toggle logic
+function toggleTheme() {
+    document .documentElement.classList.toggle('dark');
+}
+
+</script >
+</style >
+</head >
+</html >
